@@ -16,6 +16,8 @@ tags:
 
 # Wan2.2-I2V-A14B with an agent-found anime encoder edit (`fe9dbfa`)
 
+**[Blog post](https://ritik.io/blog/art-of-weight-space-programming/)** · **[GitHub: traces, data and code](https://github.com/RITIK-12/wspx-anime)** · **[wspx harness](https://github.com/RITIK-12/wspx)**
+
 This is [Wan-AI/Wan2.2-I2V-A14B-Diffusers](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) with six convolution tensors changed in its VAE image encoder. An autonomous agent, GPT-6.3 Astra driving [wspx](https://github.com/RITIK-12/wspx), found the edit from one photograph and one prompt, using gradient-free weight edits only. On photographs of people, the edited model often draws the person as an anime character when the prompt asks for anime. Base Wan keeps them photographic.
 
 This is a research artifact, not a production anime model. Backgrounds lose detail, the first frame is degraded, and no test converted a whole scene to anime. See [Limitations](#limitations).
@@ -24,9 +26,7 @@ This is a research artifact, not a production anime model. Backgrounds lose deta
 
 *Frame 40 of base Wan (left) and this model (right), from the same photograph, prompt, seed and settings. The photograph was not used to make the edit. Click for both videos side by side. Derived from a photograph by Basile Morin, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
-**Article:** [The Art of Weight Space Programming](https://ritik.io/blog/art-of-weight-space-programming/) tells the full story.
-
-**Code and data:** [github.com/RITIK-12/wspx-anime](https://github.com/RITIK-12/wspx-anime) has every trace, report, measurement and evaluation input.
+The full story is in the blog post, [The Art of Weight Space Programming](https://ritik.io/blog/art-of-weight-space-programming/). Every trace, report, measurement and evaluation input is on [GitHub](https://github.com/RITIK-12/wspx-anime).
 
 ## What changed
 
