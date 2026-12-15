@@ -1,0 +1,257 @@
+{
+  "reference_inputs": [
+    "1-swiss-alpine-station-in-winter",
+    "2-sunset-rooftop-basketball-in-the-city",
+    "3-skybound-citadel-at-golden-hour",
+    "4-sunlit-greenhouse-robot-gardener",
+    "5-alpine-valley-village-and-waterfall",
+    "6-rainy-neon-street-in-tokyo",
+    "7-bauhaus-geometric-harmony",
+    "8-gilded-cosmic-fluid-vortex"
+  ],
+  "matched_crops": {
+    "relative_change": {
+      "smooth": 0.8224749218269627,
+      "dark": 0.0869572641775265,
+      "light": 0.08697365913209514,
+      "median_ratio": 9.823388252034597,
+      "larger_than_both": 14
+    },
+    "relative_change_centered": {
+      "smooth": 0.8604315277778252,
+      "dark": 0.1290944183127478,
+      "light": 0.10341515015304055,
+      "median_ratio": 6.985603891035514,
+      "larger_than_both": 14
+    },
+    "change_4": {
+      "smooth": 0.28878094255924225,
+      "dark": 0.09700964391231537,
+      "light": 0.07916183397173882,
+      "median_ratio": 3.7495419848172205,
+      "larger_than_both": 14
+    },
+    "change_5": {
+      "smooth": 0.29569073021411896,
+      "dark": 0.08988333120942116,
+      "light": 0.08256860077381134,
+      "median_ratio": 3.696044655330571,
+      "larger_than_both": 14
+    },
+    "cosine_with_reference": {
+      "smooth": 0.5913558602333069,
+      "dark": 0.9963545799255371,
+      "light": 0.9966887831687927
+    }
+  },
+  "full_images": {
+    "input-image": {
+      "full": {
+        "cosine_reference": -0.40330776093217685,
+        "cosine_same_full": 0.9999999999999999,
+        "rms": 0.2555938959121704,
+        "mean_energy_fraction": 0.49338398469706446
+      },
+      "mirror": {
+        "cosine_reference": -0.4133171861026965,
+        "cosine_same_full": 0.9998222414900547,
+        "rms": 0.2558586597442627,
+        "mean_energy_fraction": 0.5008692335417267
+      },
+      "half": {
+        "cosine_reference": 0.8931322792616925,
+        "cosine_same_full": 0.036071634073513,
+        "rms": 0.41570910811424255,
+        "mean_energy_fraction": 0.7585270979502203
+      },
+      "smoothed": {
+        "cosine_reference": -0.5368121626963015,
+        "cosine_same_full": 0.3041993991004364,
+        "rms": 0.18277370929718018,
+        "mean_energy_fraction": 0.15534806278878557
+      },
+      "center_crop": {
+        "cosine_reference": -0.3109328920841161,
+        "cosine_same_full": 0.9708300009197761,
+        "rms": 0.25808829069137573,
+        "mean_energy_fraction": 0.4248534143357495
+      },
+      "half_tiled": {
+        "cosine_reference": 0.8916309961362323,
+        "cosine_same_full": 0.038504315635168845,
+        "rms": 0.42197898030281067,
+        "mean_energy_fraction": 0.7700806154144032
+      },
+      "up_again": {
+        "cosine_reference": -0.5881740847039716,
+        "cosine_same_full": 0.9710379447685625,
+        "rms": 0.23203669488430023,
+        "mean_energy_fraction": 0.43877268244545525
+      }
+    },
+    "1-swiss-alpine-station-in-winter": {
+      "full": {
+        "cosine_reference": 0.9666056272749516,
+        "cosine_same_full": 0.9999999999999998,
+        "rms": 0.41778767108917236,
+        "mean_energy_fraction": 0.5024124541474522,
+        "cosine_other_seven": 0.958583686121781
+      },
+      "half": {
+        "cosine_reference": 0.9828014002363222,
+        "cosine_same_full": 0.9780662382246981,
+        "rms": 0.4558561146259308,
+        "mean_energy_fraction": 0.711559076971781,
+        "cosine_other_seven": 0.9791205934665489
+      },
+      "center_crop": {
+        "cosine_reference": 0.990817834209623,
+        "cosine_same_full": 0.9850880774673915,
+        "rms": 0.49263593554496765,
+        "mean_energy_fraction": 0.595619600737552,
+        "cosine_other_seven": 0.98721759073212
+      },
+      "half_tiled": {
+        "cosine_reference": 0.9837062325514546,
+        "cosine_same_full": 0.9781901794797923,
+        "rms": 0.4608697295188904,
+        "mean_energy_fraction": 0.7223421804401501,
+        "cosine_other_seven": 0.980111866018304
+      },
+      "up_again": {
+        "cosine_reference": -0.6745251090078264,
+        "cosine_same_full": -0.4843102078422573,
+        "rms": 0.2939055263996124,
+        "mean_energy_fraction": 0.18136984996773714,
+        "cosine_other_seven": -0.6936269450336275
+      }
+    },
+    "2-sunset-rooftop-basketball-in-the-city": {
+      "full": {
+        "cosine_reference": 0.9780595622764272,
+        "cosine_same_full": 1.0000000000000002,
+        "rms": 0.5755380392074585,
+        "mean_energy_fraction": 0.7987809427174435,
+        "cosine_other_seven": 0.9675150333337604
+      }
+    },
+    "3-skybound-citadel-at-golden-hour": {
+      "full": {
+        "cosine_reference": 0.988250435703876,
+        "cosine_same_full": 1.0,
+        "rms": 0.5707463026046753,
+        "mean_energy_fraction": 0.7241404909396463,
+        "cosine_other_seven": 0.9829689855136086
+      }
+    },
+    "4-sunlit-greenhouse-robot-gardener": {
+      "full": {
+        "cosine_reference": 0.7719345198286237,
+        "cosine_same_full": 1.0,
+        "rms": 0.3372702896595001,
+        "mean_energy_fraction": 0.4138238472045442,
+        "cosine_other_seven": 0.738210221719487
+      }
+    },
+    "5-alpine-valley-village-and-waterfall": {
+      "full": {
+        "cosine_reference": 0.9881871376175809,
+        "cosine_same_full": 1.0,
+        "rms": 0.6088529825210571,
+        "mean_energy_fraction": 0.8001212337954139,
+        "cosine_other_seven": 0.9819998872596316
+      }
+    },
+    "6-rainy-neon-street-in-tokyo": {
+      "full": {
+        "cosine_reference": 0.9717726269096916,
+        "cosine_same_full": 1.0000000000000002,
+        "rms": 0.4808242619037628,
+        "mean_energy_fraction": 0.4057451494481714,
+        "cosine_other_seven": 0.9646928770454963
+      }
+    },
+    "7-bauhaus-geometric-harmony": {
+      "full": {
+        "cosine_reference": 0.9099085317278172,
+        "cosine_same_full": 1.0,
+        "rms": 0.4570774435997009,
+        "mean_energy_fraction": 0.501434024074733,
+        "cosine_other_seven": 0.8868453330627748
+      }
+    },
+    "8-gilded-cosmic-fluid-vortex": {
+      "full": {
+        "cosine_reference": 0.9404358422531716,
+        "cosine_same_full": 1.0,
+        "rms": 0.42899104952812195,
+        "mean_energy_fraction": 0.4745807994813698,
+        "cosine_other_seven": 0.9264207640749152
+      }
+    },
+    "01-kyoto-yukata": {
+      "full": {
+        "cosine_reference": 0.9825425450662563,
+        "cosine_same_full": 1.0,
+        "rms": 0.5953511595726013,
+        "mean_energy_fraction": 0.7541362763305084
+      },
+      "half": {
+        "cosine_reference": 0.9846342364166927,
+        "cosine_same_full": 0.9982758804293024,
+        "rms": 0.6390877366065979,
+        "mean_energy_fraction": 0.837629652635053
+      },
+      "center_crop": {
+        "cosine_reference": 0.9802107192774948,
+        "cosine_same_full": 0.9955132090959848,
+        "rms": 0.606609046459198,
+        "mean_energy_fraction": 0.843596168011034
+      },
+      "half_tiled": {
+        "cosine_reference": 0.9847442129089594,
+        "cosine_same_full": 0.9982070180250383,
+        "rms": 0.6471443772315979,
+        "mean_energy_fraction": 0.8480517085216535
+      },
+      "up_again": {
+        "cosine_reference": -0.08783230778740385,
+        "cosine_same_full": -0.13598615170689388,
+        "rms": 0.25039142370224,
+        "mean_energy_fraction": 0.10773965796345067
+      }
+    },
+    "02-golden-retriever": {
+      "full": {
+        "cosine_reference": 0.9757320632724692,
+        "cosine_same_full": 1.0,
+        "rms": 0.38206228613853455,
+        "mean_energy_fraction": 0.7233569517115129
+      }
+    },
+    "03-mount-fuji": {
+      "full": {
+        "cosine_reference": 0.9749890127537604,
+        "cosine_same_full": 0.9999999999999999,
+        "rms": 0.44783449172973633,
+        "mean_energy_fraction": 0.8085625148483626
+      }
+    },
+    "04-burano-canal": {
+      "full": {
+        "cosine_reference": 0.9813238388128804,
+        "cosine_same_full": 1.0,
+        "rms": 0.4237057864665985,
+        "mean_energy_fraction": 0.6910676211887256
+      }
+    },
+    "05-balloon-festival": {
+      "full": {
+        "cosine_reference": 0.7949502789658139,
+        "cosine_same_full": 0.9999999999999999,
+        "rms": 0.2670746147632599,
+        "mean_energy_fraction": 0.43222964467018593
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "arch": "Pipeline",
+  "base_model": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "commit": "sha256:fe9dbfa20570bc9dff3ddb894943ad6169efc42cb0de7deeacf858c79b3a62d0",
+  "components": [
+    "vae"
+  ],
+  "fingerprint": "fp:a3c65c791dbaf27074ca506d60f5b7cd57c0dd3897cd19edab2bb083bc5fec75",
+  "format": "wspx.pipeline-patch/1",
+  "message": "Reverse detail transfer R2: start at C, nudge low-density features toward 3dedce2 across four views with local detail compensation. Six low-rank VAE writes.",
+  "parent": "sha256:f70c5bbbad2e7f453691ab07ed4759a4d404e4de599ec56f1d6569f163c6538d",
+  "result_hashes": {
+    "vae.encoder.conv_out.weight": "sha256:45e6ab36fd61851a63416c187676101117765e59cfb97455e6a0d41962d496a8",
+    "vae.encoder.down_blocks.10.conv2.weight": "sha256:0eaad54deb3a7e7426da3f6669e00149c86cad8b9d641164bde7e6e06c0d2c8e",
+    "vae.encoder.down_blocks.7.conv2.weight": "sha256:4dd2c5fc03089d2730adf880ffe20feb33b28968e54da811b0553befe94ba360",
+    "vae.encoder.down_blocks.9.conv2.weight": "sha256:0d25e2a838e0a68820d37e84888a8defac0f232b566dcaeea2bb3e34257279e8",
+    "vae.encoder.mid_block.resnets.0.conv2.weight": "sha256:9d43eb5fb8a0cfb93908d3c87d8a79597f0d08a518f2876a158d3d11bed7f132",
+    "vae.encoder.mid_block.resnets.1.conv2.weight": "sha256:b71672eadbc05540b571c88c993f949be6ab10425c4923cfc92703b201def37c"
+  },
+  "revision": null,
+  "staged": 0,
+  "tree": "841ca8909aef57a8",
+  "wspx": "0.4.0"
+}

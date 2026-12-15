@@ -1,0 +1,25 @@
+input_scale,intervention,left_luma,left_contrast,right_contrast,trunk_contrast,latent_rmse,mean_rmse,face_rmse,run5_trace_line
+1.0,base,138.28,21.87,28.25,9.05,0.3317,0.2338,0.268,6358
+1.0,all_edits,140.17,13.5,19.1,2.17,0.0721,0.0578,0.0706,6362
+1.0,restore encoder.down_blocks.7.conv2,156.22,23.33,31.36,7.43,0.2642,0.1685,0.2265,6363
+1.0,restore encoder.down_blocks.9.conv2,133.86,15.65,22.31,3.02,0.1247,0.0942,0.0976,6364
+1.0,restore encoder.down_blocks.10.conv2,142.79,14.11,19.71,2.8,0.096,0.0768,0.0776,6365
+1.0,restore encoder.mid_block.resnets.0.conv2,140.14,13.87,18.76,2.67,0.0871,0.0661,0.0749,6366
+1.0,restore encoder.mid_block.resnets.1.conv2,139.86,13.24,18.4,2.27,0.0735,0.0568,0.0681,6367
+1.0,restore encoder.conv_out,140.11,14.14,19.58,2.68,0.0945,0.0709,0.0889,6368
+0.5,base,138.75,18.47,25.27,6.85,0.282,0.1839,0.2067,6371
+0.5,all_edits,64.88,5.47,12.24,0.69,0.3102,0.2693,0.2309,6375
+0.5,restore encoder.down_blocks.7.conv2,102.52,16.82,32.29,2.0,0.2201,0.1018,0.1955,6376
+0.5,restore encoder.down_blocks.9.conv2,89.51,10.85,19.8,2.08,0.2032,0.1154,0.1722,6377
+0.5,restore encoder.down_blocks.10.conv2,81.98,6.95,14.22,0.93,0.2441,0.1979,0.1931,6378
+0.5,restore encoder.mid_block.resnets.0.conv2,74.65,5.92,11.69,0.9,0.2815,0.2368,0.2176,6379
+0.5,restore encoder.mid_block.resnets.1.conv2,67.88,5.39,11.67,0.77,0.296,0.2532,0.2271,6380
+0.5,restore encoder.conv_out,68.64,5.84,12.52,0.83,0.2991,0.2501,0.2192,6381
+0.6875,base,138.71,19.8,26.6,7.5,0.3027,0.2025,0.2213,6384
+0.6875,all_edits,106.25,9.23,15.82,1.17,0.1784,0.1354,0.1488,6388
+0.6875,restore encoder.down_blocks.7.conv2,137.0,20.63,32.04,4.31,0.2478,0.1487,0.2033,6389
+0.6875,restore encoder.down_blocks.9.conv2,112.56,12.8,20.56,2.32,0.1712,0.1122,0.1573,6390
+0.6875,restore encoder.down_blocks.10.conv2,114.92,10.13,16.55,1.5,0.1613,0.1161,0.1452,6391
+0.6875,restore encoder.mid_block.resnets.0.conv2,110.92,9.78,15.46,1.51,0.1662,0.1196,0.142,6392
+0.6875,restore encoder.mid_block.resnets.1.conv2,107.86,9.15,15.31,1.25,0.1708,0.1283,0.1448,6393
+0.6875,restore encoder.conv_out,107.34,9.84,16.31,1.4,0.1743,0.1203,0.1507,6394

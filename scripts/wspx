@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# wspx for this project: the `wspx-anime` Modal environment, with its own CLI config
+# (~/.config/wspx-anime), so the shared `wspx` deployment and its config are left alone.
+#
+#   scripts/wspx keys set openai     # once
+#   scripts/wspx new "$(cat BRIEF.md)"
+#   scripts/wspx open
+#
+# Needs a wspx with WSPX_MODAL_ENV support (the sibling wspx checkout's branch
+# wspx-anime-env-video); set WSPX_BIN to use another.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+export WSPX_MODAL_ENV=wspx-anime
+export XDG_CONFIG_HOME="${WSPX_ANIME_CONFIG:-$HOME/.config/wspx-anime}"
+cd "$here/.."
+exec "${WSPX_BIN:-$here/../../wspx/.venv/bin/wspx}" "$@"

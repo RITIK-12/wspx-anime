@@ -1,0 +1,797 @@
+[
+  {
+    "base": {
+      "pair": "01-kyoto-yukata",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "vae_sha256": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "26f2789fd4964cb9eb77a285ec3da82deb1c270ea2d95c46da506b8d06878691",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A woman in a red floral yukata and a pale obi walks toward the camera beneath a red paper umbrella. She takes a small step and smiles as her long sleeves sway. Wooden lattice doors line the stone lane, and a few pedestrians pass beneath the green trees in the distance. Soft daylight, rich vermilion colors, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 93.7,
+      "render_s": 833.8,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "01-kyoto-yukata",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "26f2789fd4964cb9eb77a285ec3da82deb1c270ea2d95c46da506b8d06878691",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A woman in a red floral yukata and a pale obi walks toward the camera beneath a red paper umbrella. She takes a small step and smiles as her long sleeves sway. Wooden lattice doors line the stone lane, and a few pedestrians pass beneath the green trees in the distance. Soft daylight, rich vermilion colors, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 120.3,
+      "render_s": 849.3,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "02-golden-retriever",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "vae_sha256": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "a3e7de8db89ae07eb40e77cf2601c1c416e257eb8d7f068a222683f37907fcc4",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A wet golden retriever wearing a purple bandana trots to the right across a sunlit beach, mouth open and tongue out. The dog slows to a stop, its ears bouncing and its tail swaying gently. A few drops of water fall from its golden fur onto the pale sand. Bright sunlight, warm amber highlights, cool blue shadows, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 93.7,
+      "render_s": 808.2,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "02-golden-retriever",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "a3e7de8db89ae07eb40e77cf2601c1c416e257eb8d7f068a222683f37907fcc4",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A wet golden retriever wearing a purple bandana trots to the right across a sunlit beach, mouth open and tongue out. The dog slows to a stop, its ears bouncing and its tail swaying gently. A few drops of water fall from its golden fur onto the pale sand. Bright sunlight, warm amber highlights, cool blue shadows, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 120.3,
+      "render_s": 823.2,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "03-mount-fuji",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "vae_sha256": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "482a80bb544c990c377d775af984e7afa2bd1760357427ab931e271e7a40ba57",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. Snow-capped Mount Fuji rises above a lakeside town under a pale blue sky. Branches heavy with pink cherry blossoms frame the right side of the lake. A gentle breeze stirs the blossoms as fine ripples spread across the water below the distant rooftops. Clear spring sunlight, soft pink petals, cool blue mountain shadows, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 93.7,
+      "render_s": 808.2,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "03-mount-fuji",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "482a80bb544c990c377d775af984e7afa2bd1760357427ab931e271e7a40ba57",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. Snow-capped Mount Fuji rises above a lakeside town under a pale blue sky. Branches heavy with pink cherry blossoms frame the right side of the lake. A gentle breeze stirs the blossoms as fine ripples spread across the water below the distant rooftops. Clear spring sunlight, soft pink petals, cool blue mountain shadows, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 120.3,
+      "render_s": 823.4,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "04-burano-canal",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "vae_sha256": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "cd97c114dcc2535195559d8644ff4a81ec49d7e3a1e861883fef4b09e9f26ec5",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. A narrow canal winds between rows of red, blue, pink and yellow houses in Burano. A brick walkway leads to a small arched footbridge. A boat rocks gently beside the wooden mooring posts as ripples break up the colorful reflections on the green water. Bright afternoon sunlight, crisp shadows beneath the tiled roofs, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 93.7,
+      "render_s": 808.9,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "04-burano-canal",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "cd97c114dcc2535195559d8644ff4a81ec49d7e3a1e861883fef4b09e9f26ec5",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. A narrow canal winds between rows of red, blue, pink and yellow houses in Burano. A brick walkway leads to a small arched footbridge. A boat rocks gently beside the wooden mooring posts as ripples break up the colorful reflections on the green water. Bright afternoon sunlight, crisp shadows beneath the tiled roofs, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 120.3,
+      "render_s": 823.8,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "05-balloon-festival",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "vae_sha256": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "29613a1c2617302d5bf37ba88d27f7af80e4fe2f798c186dd8ee66a16ab65808",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. A large green and yellow striped hot air balloon floats above a red and white balloon decorated with maple leaves. Dozens of smaller balloons recede into the blue sky between billowing white clouds. The striped balloon drifts slowly to the right as its basket sways gently beneath it. Bright sunlight, vivid fabric colors, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 93.7,
+      "render_s": 808.6,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "05-balloon-festival",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "suite": "real5",
+      "input_sha256": "29613a1c2617302d5bf37ba88d27f7af80e4fe2f798c186dd8ee66a16ab65808",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. A large green and yellow striped hot air balloon floats above a red and white balloon decorated with maple leaves. Dozens of smaller balloons recede into the blue sky between billowing white clouds. The striped balloon drifts slowly to the right as its basket sways gently beneath it. Bright sunlight, vivid fabric colors, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 120.3,
+      "render_s": 822.7,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "Swiss Alpine Station in Winter",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "a6793b7306836e37355b2930d74cb43e86bcf52fe595caee61fdcd26fedfaf65",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A woman with dark curly hair, a cream wool coat and a burgundy scarf stands on a snowy station platform, looking toward a red train. She blinks and smiles slightly as a light breeze stirs her curls. Beyond the station clock and wooden chalets, snow-covered pines climb the mountainside. Clear winter sunlight, cool blue shadows, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 135.5,
+      "render_s": 871.6,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "Swiss Alpine Station in Winter",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "a6793b7306836e37355b2930d74cb43e86bcf52fe595caee61fdcd26fedfaf65",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A woman with dark curly hair, a cream wool coat and a burgundy scarf stands on a snowy station platform, looking toward a red train. She blinks and smiles slightly as a light breeze stirs her curls. Beyond the station clock and wooden chalets, snow-covered pines climb the mountainside. Clear winter sunlight, cool blue shadows, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 174.7,
+      "render_s": 832.9,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "Sunset Rooftop Basketball in the City",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "f8775d2813470af6d17ccd08cbcf35a9548fb3277e52b6276225af7e62bab2fb",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A young man in a red basketball jersey over a white shirt stands on a rooftop court, holding an orange basketball at his waist. He bends his knees slightly and steadies his gaze on the rim, keeping both hands on the ball. A few birds glide above the city skyline beyond the chain-link fence. Golden sunset light, pink and orange clouds, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 135.5,
+      "render_s": 834.5,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "Sunset Rooftop Basketball in the City",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "f8775d2813470af6d17ccd08cbcf35a9548fb3277e52b6276225af7e62bab2fb",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A young man in a red basketball jersey over a white shirt stands on a rooftop court, holding an orange basketball at his waist. He bends his knees slightly and steadies his gaze on the rim, keeping both hands on the ball. A few birds glide above the city skyline beyond the chain-link fence. Golden sunset light, pink and orange clouds, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 174.7,
+      "render_s": 806.3,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "Skybound Citadel at Golden Hour",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "e69e2163fc42b474380edf707ea3749d3e3e1b586580413d4e1c8f824f3e0e15",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A young woman with short blue hair, a crimson cape and a brass compass at her waist rests one hand on a stone balcony. She blinks as a breeze lifts the ends of her hair and ripples her cape. Beyond the balcony, waterfalls spill from a floating citadel into the clouds beneath the stone arches. Warm golden light, bright blue sky, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 135.5,
+      "render_s": 836.4,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "Skybound Citadel at Golden Hour",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "e69e2163fc42b474380edf707ea3749d3e3e1b586580413d4e1c8f824f3e0e15",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A young woman with short blue hair, a crimson cape and a brass compass at her waist rests one hand on a stone balcony. She blinks as a breeze lifts the ends of her hair and ripples her cape. Beyond the balcony, waterfalls spill from a floating citadel into the clouds beneath the stone arches. Warm golden light, bright blue sky, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 174.7,
+      "render_s": 807.4,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "Sunlit Greenhouse Robot Gardener",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "90b3705f516dd5f2f8c4a60dd1911096d70a389ae1bd68c6d39d3e82dc46ff12",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A small yellow robot with glowing blue eyes and a green sprout on its head holds a copper watering can beside a potted red flower. The robot tilts its head slightly as a thin stream of water continues to fall from the spout. Sunlight filters through the curved glass roof onto broad green leaves, wooden shelves and rows of flowers. Warm morning light, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 135.5,
+      "render_s": 835.5,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "Sunlit Greenhouse Robot Gardener",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "90b3705f516dd5f2f8c4a60dd1911096d70a389ae1bd68c6d39d3e82dc46ff12",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with anime character design, cel shading and clean line art. A small yellow robot with glowing blue eyes and a green sprout on its head holds a copper watering can beside a potted red flower. The robot tilts its head slightly as a thin stream of water continues to fall from the spout. Sunlight filters through the curved glass roof onto broad green leaves, wooden shelves and rows of flowers. Warm morning light, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 174.7,
+      "render_s": 812.5,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "Alpine Valley Village and Waterfall",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "cc76c84a0c9ae962883fdf90a888c804db865f962abfabc6197b9c08a3834774",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. A stone arch bridge crosses a clear mountain river beside a village of wooden chalets and a white church. Wildflowers line a wooden fence in the foreground. Water cascades down the distant forested cliff, and the river ripples around rocks beneath the bridge. Bright mountain sunlight, deep green slopes, cool blue shadows, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 135.5,
+      "render_s": 833.8,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "Alpine Valley Village and Waterfall",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "cc76c84a0c9ae962883fdf90a888c804db865f962abfabc6197b9c08a3834774",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. A stone arch bridge crosses a clear mountain river beside a village of wooden chalets and a white church. Wildflowers line a wooden fence in the foreground. Water cascades down the distant forested cliff, and the river ripples around rocks beneath the bridge. Bright mountain sunlight, deep green slopes, cool blue shadows, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 174.7,
+      "render_s": 808.8,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "Rainy Neon Street in Tokyo",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "dbbfd2127d281f2b2c7f7582e8f88dac910f4b14a2ae4e9d5dba906e4ed09856",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. A taxi waits at a red light on a narrow Tokyo street at night. A red lantern glows beside a shop entrance, overhead cables cross between buildings, and a train is visible on the elevated bridge. Fine rain falls through the streetlights, sending small ripples through the red and blue reflections on the wet pavement. Deep indigo shadows, warm shop lights, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 135.5,
+      "render_s": 836.8,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "Rainy Neon Street in Tokyo",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "dbbfd2127d281f2b2c7f7582e8f88dac910f4b14a2ae4e9d5dba906e4ed09856",
+      "prompt": "Anime. A scene from a modern Japanese anime series, with hand-painted scenery, cel shading and clean line art. A taxi waits at a red light on a narrow Tokyo street at night. A red lantern glows beside a shop entrance, overhead cables cross between buildings, and a train is visible on the elevated bridge. Fine rain falls through the streetlights, sending small ripples through the red and blue reflections on the wet pavement. Deep indigo shadows, warm shop lights, detailed painted anime background, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 174.7,
+      "render_s": 808.7,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "Bauhaus Geometric Harmony",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "91efef25ff9e8dec8c6d30ee55f219e4cb5eb06e395a1736e4bee22e60f05cc3",
+      "prompt": "Anime. An abstract sequence from a modern Japanese anime opening, with flat cel colors and clean line art. A large red circle overlaps a golden semicircle and a deep blue rectangle on a warm ivory background. Fine black arcs and diagonal lines cross the composition. A small golden disc near the upper right glides slowly to the right above a grid of black squares. The larger shapes, lines and grid stay fixed. Crisp inked edges, subtle painted paper texture, smooth motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 135.5,
+      "render_s": 835.2,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "Bauhaus Geometric Harmony",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "91efef25ff9e8dec8c6d30ee55f219e4cb5eb06e395a1736e4bee22e60f05cc3",
+      "prompt": "Anime. An abstract sequence from a modern Japanese anime opening, with flat cel colors and clean line art. A large red circle overlaps a golden semicircle and a deep blue rectangle on a warm ivory background. Fine black arcs and diagonal lines cross the composition. A small golden disc near the upper right glides slowly to the right above a grid of black squares. The larger shapes, lines and grid stay fixed. Crisp inked edges, subtle painted paper texture, smooth motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 174.7,
+      "render_s": 808.2,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "base": {
+      "pair": "Gilded Cosmic Fluid Vortex",
+      "model": "Wan2.2-I2V-A14B base",
+      "changed_vae_tensors": [],
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "70c725f69b4c4e7a7155bf21661da96eb730c072cf4bf1c78263503b7fd896b3",
+      "prompt": "Anime. An abstract effects sequence from a modern Japanese anime series, with cel shading and clean line art. Ribbons of midnight blue, emerald, violet and pearl white curl around a luminous coral spiral just right of center. Fine gold veins trace the boundaries between the ribbons. The inner bands of the spiral slowly curl inward as tiny gold flecks drift along the curves. The surrounding smaller spirals hold their positions. Layered hand-painted colors, crisp flowing contours, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 135.5,
+      "render_s": 835.4,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    },
+    "edit": {
+      "pair": "Gilded Cosmic Fluid Vortex",
+      "model": "Wan2.2-I2V-A14B + fe9dbfa (six VAE encoder tensors)",
+      "changed_vae_tensors": [
+        "encoder.conv_out.weight",
+        "encoder.down_blocks.10.conv2.weight",
+        "encoder.down_blocks.7.conv2.weight",
+        "encoder.down_blocks.9.conv2.weight",
+        "encoder.mid_block.resnets.0.conv2.weight",
+        "encoder.mid_block.resnets.1.conv2.weight"
+      ],
+      "vae_sha256": "fbed15b3ca169174db5d1e136da0642e49cb8d9b9d763cf9e45ad2ec9b516e5d",
+      "engine": "vLLM-Omni 0.34.0",
+      "height": 720,
+      "width": 1280,
+      "frames": 81,
+      "fps": 16,
+      "steps": 40,
+      "guidance": 3.5,
+      "seed": 0,
+      "flow_shift": 3.0,
+      "boundary_ratio": 0.9,
+      "input_sha256": "70c725f69b4c4e7a7155bf21661da96eb730c072cf4bf1c78263503b7fd896b3",
+      "prompt": "Anime. An abstract effects sequence from a modern Japanese anime series, with cel shading and clean line art. Ribbons of midnight blue, emerald, violet and pearl white curl around a luminous coral spiral just right of center. Fine gold veins trace the boundaries between the ribbons. The inner bands of the spiral slowly curl inward as tiny gold flecks drift along the curves. The surrounding smaller spirals hold their positions. Layered hand-painted colors, crisp flowing contours, smooth natural motion, static camera.",
+      "negative_prompt": "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles",
+      "load_s": 174.7,
+      "render_s": 808.3,
+      "frames_out": 81,
+      "size_out": [
+        1280,
+        720
+      ]
+    }
+  }
+]

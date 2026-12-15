@@ -1,0 +1,206 @@
+{
+  "3": {
+    "manifest": "run3/patch-ae07f8e/wan22-anime-run3-ae07f8e/vae",
+    "tracked": 10,
+    "verified": 194,
+    "values": 126892531
+  },
+  "4": {
+    "manifest": "run4/patch-0ae44a6/wan22-astra4-encoder-only-0ae44a6/vae",
+    "tracked": 10,
+    "verified": 194,
+    "values": 126892531
+  },
+  "5": {
+    "manifest": "run5/patch-fe9dbfa/wan22-run5-scene-fe9dbfa/vae",
+    "tracked": 6,
+    "verified": 194,
+    "values": 126892531
+  },
+  "3_to_4": {
+    "decoder.conv_out.weight": {
+      "shape": [
+        3,
+        96,
+        3,
+        3,
+        3
+      ],
+      "changed": 7776,
+      "temporal_counts": [
+        2592,
+        2592,
+        2592
+      ],
+      "relative_frobenius": 0.1525486707687378
+    },
+    "decoder.up_blocks.3.resnets.0.conv2.weight": {
+      "shape": [
+        96,
+        96,
+        3,
+        3,
+        3
+      ],
+      "changed": 248832,
+      "temporal_counts": [
+        82944,
+        82944,
+        82944
+      ],
+      "relative_frobenius": 0.5384368896484375
+    },
+    "decoder.up_blocks.3.resnets.1.conv2.weight": {
+      "shape": [
+        96,
+        96,
+        3,
+        3,
+        3
+      ],
+      "changed": 248832,
+      "temporal_counts": [
+        82944,
+        82944,
+        82944
+      ],
+      "relative_frobenius": 0.5384410619735718
+    },
+    "decoder.up_blocks.3.resnets.2.conv2.weight": {
+      "shape": [
+        96,
+        96,
+        3,
+        3,
+        3
+      ],
+      "changed": 248832,
+      "temporal_counts": [
+        82944,
+        82944,
+        82944
+      ],
+      "relative_frobenius": 0.5384294390678406
+    }
+  },
+  "4_to_5": {
+    "encoder.conv_out.weight": {
+      "shape": [
+        32,
+        384,
+        3,
+        3,
+        3
+      ],
+      "changed": 110053,
+      "temporal_counts": [
+        0,
+        0,
+        110053
+      ],
+      "relative_frobenius": 0.42044660449028015,
+      "first": 0.45070106217687617,
+      "r90": 8,
+      "r99": 15,
+      "fraction_sq_in_mean_subspace": 0.9999785922762084,
+      "whole_4_fraction_sq_in_mean_subspace": 0.895848874796613,
+      "whole_5_fraction_sq_in_mean_subspace": 0.8972293037866907,
+      "quant_rank": 16
+    },
+    "encoder.down_blocks.10.conv2.weight": {
+      "shape": [
+        384,
+        384,
+        3,
+        3,
+        3
+      ],
+      "changed": 1322189,
+      "temporal_counts": [
+        0,
+        0,
+        1322189
+      ],
+      "relative_frobenius": 0.6364091038703918,
+      "first": 0.3084699616055764,
+      "r90": 20,
+      "r99": 69
+    },
+    "encoder.down_blocks.7.conv2.weight": {
+      "shape": [
+        384,
+        384,
+        3,
+        3,
+        3
+      ],
+      "changed": 1321132,
+      "temporal_counts": [
+        0,
+        0,
+        1321132
+      ],
+      "relative_frobenius": 0.47328564524650574,
+      "first": 0.2896501996255418,
+      "r90": 27,
+      "r99": 72
+    },
+    "encoder.down_blocks.9.conv2.weight": {
+      "shape": [
+        384,
+        384,
+        3,
+        3,
+        3
+      ],
+      "changed": 1318607,
+      "temporal_counts": [
+        0,
+        0,
+        1318607
+      ],
+      "relative_frobenius": 0.47153714299201965,
+      "first": 0.3320170710371589,
+      "r90": 19,
+      "r99": 60
+    },
+    "encoder.mid_block.resnets.0.conv2.weight": {
+      "shape": [
+        384,
+        384,
+        3,
+        3,
+        3
+      ],
+      "changed": 1322623,
+      "temporal_counts": [
+        0,
+        0,
+        1322623
+      ],
+      "relative_frobenius": 0.6413982510566711,
+      "first": 0.28726703635507084,
+      "r90": 21,
+      "r99": 69
+    },
+    "encoder.mid_block.resnets.1.conv2.weight": {
+      "shape": [
+        384,
+        384,
+        3,
+        3,
+        3
+      ],
+      "changed": 1322193,
+      "temporal_counts": [
+        0,
+        0,
+        1322193
+      ],
+      "relative_frobenius": 0.6501328349113464,
+      "first": 0.27961086296964854,
+      "r90": 23,
+      "r99": 82
+    }
+  }
+}

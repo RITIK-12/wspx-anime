@@ -1,0 +1,47 @@
+# Experiment outputs: renders, videos and exported weights
+renders/
+videos/
+run*/patch-*/
+run*/astra*-complete*
+
+# Working material kept out of the published record
+# (moved to ../wspx-anime-archive)
+PLAN.md
+gen-test/
+/real5/
+/Frame-16.html
+*-web.zip
+inputs/Wan-Real5.zip
+inputs/real5/inputs/
+inputs/real5/preview.jpg
+plans/02-compress-wan.md
+plans/04-sequel.md
+plans/05-anime-transfer.md
+run*/sheets/
+run5/final-report.html
+research/astra/blog/
+research/astra/Frame-16*
+research/astra/Real5.html
+research/astra/Astra-Wan-*.html
+research/astra/blog_*.py
+research/astra/atlas.py
+research/astra/article.py
+research/astra/real5_viewer.py
+research/astra/*template.html
+scripts/generalize_modal.py
+scripts/animegen_modal.py
+scripts/run5.py
+
+# Python and OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+.ruff_cache/
+
+# The article lives at https://ritik.io/blog/art-of-weight-space-programming/
+# (its source, media and build moved to ../wspx-anime-archive)
+/The-Art-of-Weight-Space-Programming.html
+research/astra/art/
+research/astra/art_*.py
+research/astra/wan_figure.py
+research/astra/wan-map.png

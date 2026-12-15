@@ -1,0 +1,71 @@
+{
+  "source": "wspx 0.4.0 session s_3452cb3d, cumulative across five experimental runs and resumptions. No duplicate trace totals added.",
+  "development": {
+    "gpu": "H100",
+    "lab_seconds": 59746.75422883034,
+    "lab_hours": 16.59632061911954,
+    "gpu_accounting": "wspx lab clock. Includes startup and time between renders. Not a Modal invoice.",
+    "calls": 844,
+    "charged_USD": 150.6206132,
+    "price_units": "USD per million tokens",
+    "groups": [
+      {
+        "session": "s_3452cb3d",
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "n": 241,
+        "i": 405995,
+        "o": 92055,
+        "cr": 13801472,
+        "cw": 2257388,
+        "c": 40.54521760000001,
+        "ch": 40.54521760000001,
+        "unknown": 0,
+        "price": {
+          "input": 8.0,
+          "output": 40.0,
+          "cache_read": 0.8,
+          "cache_write": 10.0
+        }
+      },
+      {
+        "session": "s_3452cb3d",
+        "provider": "openai",
+        "model": "gpt-6.3-astra",
+        "n": 603,
+        "i": 1034217,
+        "o": 155807,
+        "cr": 52845912,
+        "cw": 5329265,
+        "c": 110.0753956,
+        "ch": 110.0753956,
+        "unknown": 0,
+        "price": {
+          "input": 8.0,
+          "output": 40.0,
+          "cache_read": 0.8,
+          "cache_write": 10.0
+        }
+      }
+    ],
+    "unknown_cost_calls": 0,
+    "commits": 23
+  },
+  "paired_evaluation": {
+    "eval8": {
+      "gpus": "2 \u00d7 H100 in parallel",
+      "clips": 16,
+      "seconds_rendering_sum": 13212.3,
+      "seconds_loading_sum": 310.2
+    },
+    "real5": {
+      "gpus": "2 \u00d7 H100 in parallel",
+      "clips": 10,
+      "seconds_rendering_sum": 8210.1,
+      "seconds_loading_sum": 214.0
+    }
+  },
+  "paired_evaluation_measured_H100_hours": 6.096277777777777,
+  "development_plus_final_pairs_H100_hours": 22.692598396897317,
+  "scope": "Sum of the lab timer and the measured load and render times of the 13 comparisons after checkpoint selection. Excludes independent earlier checks, setup outside the timers, separate jobs and other models. Astra charges exclude GPU charges."
+}

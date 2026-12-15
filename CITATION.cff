@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "The Art of Weight Space Programming"
+abstract: >-
+  An autonomous agent edited the weights of Wan2.2-I2V-A14B, a 14B-parameter
+  image-to-video diffusion model, so that it draws a photographed person as an
+  anime character. It used one photograph, one prompt and no gradient-based
+  training; the lasting edit changes six tensors in Wan's VAE image encoder.
+  This repository holds every trace, report, measurement and evaluation input.
+  Article: https://ritik.io/blog/art-of-weight-space-programming/
+  Model: https://huggingface.co/ritik12/wspx-anime-wan2.2-i2v
+authors:
+  - given-names: Ritik
+    family-names: Bompilwar
+url: "https://ritik.io/blog/art-of-weight-space-programming/"
+repository-code: "https://github.com/RITIK-12/wspx-anime"
+identifiers:
+  - type: url
+    value: "https://ritik.io/blog/art-of-weight-space-programming/"
+    description: "The article: The Art of Weight Space Programming"
+  - type: url
+    value: "https://huggingface.co/ritik12/wspx-anime-wan2.2-i2v"
+    description: "The edited Wan2.2-I2V-A14B weights on Hugging Face"
+license: Apache-2.0
+keywords:
+  - weight space programming
+  - model editing
+  - video diffusion
+  - Wan2.2
+  - anime
+  - autonomous agents

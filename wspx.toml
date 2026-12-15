@@ -1,0 +1,54 @@
+[project]
+name = "wspx-anime"
+# Keep the source pairs and raw Wan comparisons in the lab. Skip presentation
+# videos and the separate AnimeGen benchmark to stay under the snapshot limit.
+exclude = [
+    "PLAN.md", "BRIEF.md", "README.md", "LICENSE",
+    "scripts", "scripts/**",
+    "renders", "renders/**",
+    "videos/demo-*", "videos/generalize/demo-*", "videos/11-animegen-i2v.*",
+]
+
+[model]
+id = "Wan-AI/Wan2.2-I2V-A14B-Diffusers"
+dtype = "bfloat16"
+
+[driver]
+model = "openai:gpt-6.3-astra"
+effort = "xhigh"
+
+[lab]
+gpu = "H100"
+max_gpu_time = "2h"        # first run; continue with `wspx sessions continue --hours N`
+engine = "vllm-omni"       # insist: fail rather than fall back to Diffusers
+cpu = 16
+# MiB: the lab's own pipeline (~61 GB) and vLLM-Omni's offloaded weights (~70 GB) live in
+# host memory, and the checkpoint files (~70 GB) should stay in the page cache so that
+# vLLM-Omni's restart after each edit reads them from memory, not the models volume
+memory = 307200
+
+[lab.omni]
+offload = "auto"           # one expert on the GPU at a time when both don't fit an H100
+# cache unset: Cache-DiT is approximate and would blur comparisons
+
+# The fixed setting: 720p, 5 s (81 frames at 16 fps), same as the input image.
+# Both built-in presets are the same, so every render is the target setting.
+[render.final]
+width = 1280
+height = 720
+frames = 81
+fps = 16
+steps = 40
+guidance = 3.5
+seed = 0
+negative = "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles"
+
+[render.loop]
+width = 1280
+height = 720
+frames = 81
+fps = 16
+steps = 40
+guidance = 3.5
+seed = 0
+negative = "photorealistic, photograph, real photo, 3D render, CGI, realistic skin texture, blurry, low quality, deformed face, distorted hands, extra fingers, flickering, jitter, frozen frame, watermark, text, subtitles"
