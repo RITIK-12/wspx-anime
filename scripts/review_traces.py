@@ -26,7 +26,7 @@ EXCERPTS = {
 
 
 def show(run, ranges):
-    name = f"run{run}/trace.md"
+    name = f"traces/run{run}/trace.md"
     lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
     for first, last in ranges:
         if not 1 <= first <= last <= len(lines):

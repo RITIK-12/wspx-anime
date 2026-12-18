@@ -71,7 +71,7 @@ model.eval()
 
 
 def state(i):
-    return load_file(str(next(Path(f"run{i}").glob("patch-*/*/vae/patch.safetensors"))))
+    return load_file(str(next(Path(f"traces/run{i}").glob("patch-*/*/vae/patch.safetensors"))))
 
 
 a = state(4)

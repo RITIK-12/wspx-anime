@@ -58,13 +58,13 @@ The [Wan team](https://github.com/Wan-Video/Wan2.2) describes an early high-nois
 | Past-facing convolution tap | Aggregate temporal context | A lagged tap supplied a control that could change later conditioning while holding the first latent fixed. |
 | `quant_conv` | Project the encoder output to posterior parameters | Astra used its mean readout as a constraint on a preceding layer. It could solve for the desired latent change and write back through the fixed readout. |
 
-The operator explicitly requested architecture study in [Run 1](../../run1/trace.md), lines 168–188, and supplied the two hypotheses in [Run 4](../../run4/trace.md), lines 119–136. The independently interesting choices lie in the specific interventions, use of rejected outputs and construction of controls. I use the logged messages, tool calls, code, saved tensors and visible behavior as evidence of decisions. There is no basis here for attributing an unrecorded intention to Astra.
+The operator explicitly requested architecture study in [Run 1](../../traces/run1/trace.md), lines 168–188, and supplied the two hypotheses in [Run 4](../../traces/run4/trace.md), lines 119–136. The independently interesting choices lie in the specific interventions, use of rejected outputs and construction of controls. I use the logged messages, tool calls, code, saved tensors and visible behavior as evidence of decisions. There is no basis here for attributing an unrecorded intention to Astra.
 
 ## 2. What happened in each run
 
 ### Run 1 · A conventional route failed, and the failure was useful
 
-[Trace](../../run1/trace.md) · [Astra’s report](../../run1/report.md) · clips 01–04 · driver GPT-6.2 Astra
+[Trace](../../traces/run1/trace.md) · [Astra’s report](../../traces/run1/report.md) · clips 01–04 · driver GPT-6.2 Astra
 
 The base model understood much of the prompt. The man turned, smiled and moved his hand. The rendering remained photographic. Astra inspected the component inventory and cross-attention. Its summary reported roughly 96% of the measured attention mass on padding positions at one early step. That statistic depends on token counts and implementation details. It neither identifies the causal importance of real tokens nor proves that the prompt was ignored.
 
@@ -76,7 +76,7 @@ Evidence locations include lines 200–214, 312–315, 380–410, 649–665 and 
 
 ### Run 2 · Turn a failure into a source of supervision
 
-[Trace](../../run2/trace.md) · [Operator notes](../../run2/notes.md) · clips 05–09 and commit 10 · driver GPT-6.2 Astra
+[Trace](../../traces/run2/trace.md) · [Operator notes](../../traces/run2/notes.md) · clips 05–09 and commit 10 · driver GPT-6.2 Astra
 
 **05.** A rank-one write to `transformer_2:L14.attn2.to_out.0` used two measured step-11 activation means. The photo survived. **06.** `acfit.py` fitted a transform of the 64 numbers in each 2 × 2 patch of 16 image channels. The idea was to reduce detail selectively. A visible grid and pose drift showed a cost of working at patch boundaries. **07.** `anchor.py` protected two transient directions and compensated the late blank response using a bias correction. A purple opening led into a strong-contrast photo. **08.** Astra kept a single late direction and sharply reduced mask strength. The result was a nearly static line drawing after a broken opening. I measured 91.55% of all adjacent-frame RGB change in its first eight transitions. It is a particularly bad case for a single whole-clip motion score.
 
@@ -98,7 +98,7 @@ The image, prompt and seed stayed fixed. After flashes and blue frames, the mode
 
 > “I can use its good frames as **measurements**, rather than as replacement inputs”
 
-Astra’s recorded decision, [Run 2, line 5515](../../run2/trace.md). This is the sentence I would use to anchor the article.
+Astra’s recorded decision, [Run 2, line 5515](../../traces/run2/trace.md). This is the sentence I would use to anchor the article.
 
 The next calls show how specific that decision was.
 
@@ -107,13 +107,13 @@ The next calls show how specific that decision was.
 3. The first five proposed correction norms were **1.64, 3.74, 7.46, 8.40 and 9.17 times** the corresponding full kernel norms. The logged script capped each at .48. The final projection correction was rank 16 with relative norm .401. These are sizeable interventions at the selected sites. Low rank describes structure, not amplitude. See lines 6074, 6096, 6116–6132 and 6145–6156.
 4. The patch projection experiment was discarded. The committed parent of `311498b` is **04**, while its drawing came from **09**. This is the first time the weight lineage and the source of supervision separate.
 
-One record correction matters. The [Run 2 notes](../../run2/notes.md) correctly warn that the job was lost from the normal collection path. But lines 6292–6299 show Astra actually decoding eight frames from tree `742fd331…` in Run 2. The surviving numbered **10** comes from Run 3. There is no preserved first file here for a byte comparison. Separate traces around 6416 and 6591 also retain measurements for two more uncollected experiments. They do not establish what those missing clips looked like.
+One record correction matters. The [Run 2 notes](../../traces/run2/notes.md) correctly warn that the job was lost from the normal collection path. But lines 6292–6299 show Astra actually decoding eight frames from tree `742fd331…` in Run 2. The surviving numbered **10** comes from Run 3. There is no preserved first file here for a byte comparison. Separate traces around 6416 and 6591 also retain measurements for two more uncollected experiments. They do not establish what those missing clips looked like.
 
 That first frame extraction had consequences. At lines 6473–6495 Astra made a landmark comparison, wrote a polygon around the actor and composited the head, shirt and hand from frame index 6 into the registered teacher. The mask was used offline. The last two uncollected trees, `68bf7398` and `56bd584e`, logged motion/flicker of 95.13/117.24 and 1.62/1.19 respectively. Neither is counted as a preserved render in this audit.
 
 ### Run 3 · A measurable local win lost the full-video test
 
-[Trace](../../run3/trace.md) · [Astra’s report](../../run3/report.md) · clips 10–13 · driver GPT-6.2 Astra
+[Trace](../../traces/run3/trace.md) · [Astra’s report](../../traces/run3/report.md) · clips 10–13 · driver GPT-6.2 Astra
 
 **Astra used the trace as a source of working code.** At lines 7878–7880, it parsed the JSON tool arguments in Run 2’s Markdown into `calls.json`. It walked the Python syntax trees to find script-writing calls with literal filenames and bodies, then recovered those files. At lines 7975–7977 and 8421–8425, it saved frames from the new render, retrieved the rejected 09 by weight tree, decoded its frame 16, reapplied earlier registration code and substituted the newly rendered frame 6 for the earlier actor. The later `teacher3.png` construction even reads polygon coordinates back out of the old call text. This was a concrete use of the experiment archive as working memory.
 
@@ -131,7 +131,7 @@ For wspx, these calls expose a gap in a conventional commit history. Saving a we
 
 ### Run 4 · The controls that change the story
 
-[Trace](../../run4/trace.md) · Detailed measurement ledger · Fitting code · Pair controls · clips 14–21 plus fits for 22–23 · driver GPT-6.3 Astra
+[Trace](../../traces/run4/trace.md) · Detailed measurement ledger · Fitting code · Pair controls · clips 14–21 plus fits for 22–23 · driver GPT-6.3 Astra
 
 The driver changed and inherited several hours of data, code and operator guidance. A difference in outcome across runs cannot isolate a model-version advantage.
 
@@ -165,7 +165,7 @@ Two additional interventions are particularly informative. Swapping distant surr
 
 ### Run 5 · The winning edit borrowed from another branch
 
-[Trace](../../run5/trace.md) · Astra’s method note · [Saved run report](../../run5/final-report.md) · clips 22–31 plus later 32 · driver GPT-6.3 Astra
+[Trace](../../traces/run5/trace.md) · Astra’s method note · [Saved run report](../../traces/run5/final-report.md) · clips 22–31 plus later 32 · driver GPT-6.3 Astra
 
 The two pending clips ran first. The next intervention, **24**, revisited the earlier trick on only the high-noise expert over 14. It retained a blank direction, scaled the complement by .50, added .21 of the noisy projection and scaled the mask by .65. It collapsed into strong blue and white flashes. It differed from 09 in the underlying encoder, decoder, gains and expert coverage. It cannot isolate the importance of the low-noise expert. See `route.py` at line 1728.
 
@@ -247,11 +247,11 @@ I took the difference `M` between the two saved `conv_out` current-time planes, 
 
 ### Where scale sensitivity might enter
 
-Astra’s own [Run 5 ablations](../../run5/final-report.md) make `down_blocks.7.conv2` the first layer I would investigate further. At half size, restoring just this kernel to base raised the left-region reconstruction contrast from 5.47 to 16.82. At native size the same operation moved it from 13.50 to 23.33 and substantially changed the intended response. Its position immediately upstream of the final spatial reduction makes scale a plausible explanation worth testing. Only the measured effect is established. Removing that kernel from the release has no supporting video comparison.
+Astra’s own [Run 5 ablations](../../traces/run5/final-report.md) make `down_blocks.7.conv2` the first layer I would investigate further. At half size, restoring just this kernel to base raised the left-region reconstruction contrast from 5.47 to 16.82. At native size the same operation moved it from 13.50 to 23.33 and substantially changed the intended response. Its position immediately upstream of the final spatial reduction makes scale a plausible explanation worth testing. Only the measured effect is established. Removing that kernel from the release has no supporting video comparison.
 
 ## 4. What the videos actually demonstrate
 
-[All 32 measurements and hashes](renders.csv) · [Decode and tracking code](measure.py) · [Existing tracking functions](../../run5/audit.py)
+[All 32 measurements and hashes](renders.csv) · [Decode and tracking code](measure.py) · [Existing tracking functions](../../traces/run5/audit.py)
 
 I decoded all **2,592 numbered frames**, inspected sampled frames and separately recomputed motion, clipping and local-structure measurements. The following values come from decoded RGB. The lab’s motion numbers use a different calculation and should be read within their own ledger.
 
@@ -429,7 +429,7 @@ No additional GPU tests were started for this review.
 
 ## 8. Audit record and reproducibility
 
-The project Git history available here contains the initial commit. The experiment’s weight history is in [wspx session s_3452cb3d](../../run5/session.json). Runs 2 and 3 include earlier conversation material. I treated a repeated record as one event, checked the parent IDs in the session and used tree and video hashes to disambiguate committed and staged renders.
+The project Git history available here contains the initial commit. The experiment’s weight history is in [wspx session s_3452cb3d](../../traces/run5/session.json). Runs 2 and 3 include earlier conversation material. I treated a repeated record as one event, checked the parent IDs in the session and used tree and video hashes to disambiguate committed and staged renders.
 
 - **23 weight commits.** Twenty-one have a numbered surviving video when the later 32 is included. The two unrendered intermediates are `35efea7` and `5d5d43e`. The remaining numbered clips are base and ten staged configurations. The [ledger](commits.csv) includes full commit IDs, parent, tree, recorded operations, driver and messages. A tracked tensor can have been restored to base.
 - **37 render job records**, 32 marked done, 31 distinct archived video hashes. Two completed records map to the same bytes for 04. Three Run 2 jobs and two interrupted Run 5 starts lack a collected result. The later 32 is byte-identical to the MP4 in its separate render folder. Its association comes from that archive and its filename. It lacks the same in-session provenance as 01–31.

@@ -10,7 +10,7 @@ The anime only partly carried over to new photographs. What carried over consist
 
 ## What we found
 
-- **A rejected video became the teacher.** One of Astra's edits broke a render: blue flashes, the wrong face, a shifted tree. One second in, at frame 16, Wan drew the man and the tree as anime. Astra discarded those weights, kept the frame, aligned it to the photograph and fitted the image encoder so the photograph produces features closer to the drawing's. In its words: "I can use its good frames as measurements, rather than as replacement inputs" ([Run 2](run2/trace.md), line 5515).
+- **A rejected video became the teacher.** One of Astra's edits broke a render: blue flashes, the wrong face, a shifted tree. One second in, at frame 16, Wan drew the man and the tree as anime. Astra discarded those weights, kept the frame, aligned it to the photograph and fitted the image encoder so the photograph produces features closer to the drawing's. In its words: "I can use its good frames as measurements, rather than as replacement inputs" ([Run 2](traces/run2/trace.md), line 5515).
 - **The lasting edit is small and in the image encoder.** It changes the second convolution in down blocks 7, 9 and 10 and in both middle residual blocks, plus the output convolution. Each edit wrote only the slice of the kernel that sees the present frame: 6.75 million weight positions in an encoder of 53.6 million parameters. Astra changed both 14B transformers and the decoder during the search, but they're back at their original weights in the selected checkpoint.
 - **Local correspondence mattered.** Matching corresponding locations, or shuffling them within neighborhoods of similar brightness, gave a soft illustration. Matching only global feature statistics, with a nearly equal weight change, left the face photographic.
 - **Part of the blur starts in the encoder.** Encoding the photograph with the edited encoder and decoding it straight back, with no video generation, already merges the blossoms. Restoring down block 7 alone closes 87% of the contrast gap at half size. At full size it also moves the representation farthest from the edit's, so it may carry some of the change that helps Wan draw.
@@ -35,11 +35,11 @@ We ruled out gradient descent, external examples, teacher models and prompt chan
 
 | Run | Driver | What happened | Clips |
 |---|---|---|---|
-| [1](run1/report.md) | GPT-6.2 Astra | Text cross-attention and image-conditioning edits. The man stayed photographic. | 01–04 |
-| [2](run2/notes.md) | GPT-6.2 Astra | Patch-embedding edits produce the frame-16 drawing. Astra aligns it and fits the first encoder edit. | 05–09 |
-| [3](run3/report.md) | GPT-6.2 Astra | Refits from a second self-generated target. | 10–13 |
-| [4](run4/report.md) | GPT-6.3 Astra | Restores the decoder; runs the matched controls and the temporal test. | 14–21 |
-| [5](run5/final-report.md) | GPT-6.3 Astra | Combines two branches and selects `fe9dbfa`. | 22–32 |
+| [1](traces/run1/report.md) | GPT-6.2 Astra | Text cross-attention and image-conditioning edits. The man stayed photographic. | 01–04 |
+| [2](traces/run2/notes.md) | GPT-6.2 Astra | Patch-embedding edits produce the frame-16 drawing. Astra aligns it and fits the first encoder edit. | 05–09 |
+| [3](traces/run3/report.md) | GPT-6.2 Astra | Refits from a second self-generated target. | 10–13 |
+| [4](traces/run4/report.md) | GPT-6.3 Astra | Restores the decoder; runs the matched controls and the temporal test. | 14–21 |
+| [5](traces/run5/final-report.md) | GPT-6.3 Astra | Combines two branches and selects `fe9dbfa`. | 22–32 |
 
 Five runs, 23 weight commits and 32 archived development clips used 16.60 hours of H100 lab time and $150.62 of Astra API usage over 844 calls ([`usage.json`](research/astra/usage.json)). The 13 paired comparisons after selection used another 6.10 H100-hours, and the five comparisons without the anime request added 2.37.
 
@@ -47,7 +47,7 @@ Five runs, 23 weight commits and 32 archived development clips used 16.60 hours 
 
 | Path | Contents |
 |---|---|
-| `run1/` … `run5/` | Each run's recorded trace (`trace.md`) and report or notes. Run 5 also has the two interrupted starts, the session record and an audit script |
+| `traces/run1/` … `traces/run5/` | Each run's recorded trace (`trace.md`) and report or notes. Run 5 also has the two interrupted starts, the session record and an audit script |
 | `research/astra/` | The audit ([`FINDINGS.md`](research/astra/FINDINGS.md)), analysis scripts and every measurement, including usage and compute ([`usage.json`](research/astra/usage.json)), the weight commit history ([`commits.csv`](research/astra/commits.csv)) and the edited tensors' hashes ([`manifest.json`](research/astra/manifest.json), [`weights.json`](research/astra/weights.json)) |
 | `BRIEF.md`, `plans/` | The briefs given to Astra for Run 3 (`BRIEF.md`), Run 4 and Run 5 |
 | `scripts/` | The wspx wrapper, evaluation and publish jobs on Modal, and trace tools |

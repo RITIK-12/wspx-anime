@@ -13,7 +13,7 @@ from PIL import Image
 
 root = Path(__file__).resolve().parents[2]
 out = Path(__file__).resolve().parent
-sys.path.insert(0, str(root / "run5"))
+sys.path.insert(0, str(root / "traces/run5"))
 from audit import ANCHORS, SITES, band, crop, ncc, similarity, track
 
 
@@ -32,7 +32,7 @@ def write(name, data):
         w.writerows(data)
 
 
-session = load(root / "run5/session.json")
+session = load(root / "traces/run5/session.json")
 commits = session["commits"]["commits"][::-1]
 trees = {r["tree"]: r["short"] for r in commits}
 jobs = collections.defaultdict(list)
@@ -49,7 +49,7 @@ paths = sorted((root / "renders/s_3452cb3d").glob("*/video.mp4"))
 last = next((root / "videos/run5").glob("32-*.mp4"))
 assert hashfile(last) == hashfile(next((root / "videos/run5").glob("render*/*.mp4")))
 assert set(jobs) == {hashfile(f) for f in paths}
-boxes = load(root / "run5/astra5-complete/measurements/30-score.json")["roi"]
+boxes = load(root / "traces/run5/astra5-complete/measurements/30-score.json")["roi"]
 source = np.array(Image.open(root / "input-image.png").convert("RGB"))
 refs = [band(crop(source, b)) for b in boxes[:3]]
 rows = []

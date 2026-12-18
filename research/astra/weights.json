@@ -1,18 +1,18 @@
 {
   "3": {
-    "manifest": "run3/patch-ae07f8e/wan22-anime-run3-ae07f8e/vae",
+    "manifest": "traces/run3/patch-ae07f8e/wan22-anime-run3-ae07f8e/vae",
     "tracked": 10,
     "verified": 194,
     "values": 126892531
   },
   "4": {
-    "manifest": "run4/patch-0ae44a6/wan22-astra4-encoder-only-0ae44a6/vae",
+    "manifest": "traces/run4/patch-0ae44a6/wan22-astra4-encoder-only-0ae44a6/vae",
     "tracked": 10,
     "verified": 194,
     "values": 126892531
   },
   "5": {
-    "manifest": "run5/patch-fe9dbfa/wan22-run5-scene-fe9dbfa/vae",
+    "manifest": "traces/run5/patch-fe9dbfa/wan22-run5-scene-fe9dbfa/vae",
     "tracked": 6,
     "verified": 194,
     "values": 126892531

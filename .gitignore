@@ -1,8 +1,8 @@
 # Experiment outputs: renders, videos and exported weights
 renders/
 videos/
-run*/patch-*/
-run*/astra*-complete*
+traces/run*/patch-*/
+traces/run*/astra*-complete*
 
 # Working material kept out of the published record
 # (moved to ../wspx-anime-archive)
@@ -17,8 +17,8 @@ inputs/real5/preview.jpg
 plans/02-compress-wan.md
 plans/04-sequel.md
 plans/05-anime-transfer.md
-run*/sheets/
-run5/final-report.html
+traces/run*/sheets/
+traces/run5/final-report.html
 research/astra/blog/
 research/astra/Frame-16*
 research/astra/Real5.html

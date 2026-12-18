@@ -1,4 +1,4 @@
-"""Read-only Run 5 audit. From the repo root, run python3 run5/audit.py > run5/audit.json.
+"""Read-only Run 5 audit. From the repo root, run python3 traces/run5/audit.py > traces/run5/audit.json.
 Needs the local Run 4/5 VAE patches, extracted Run 5 bundle, numpy, scipy, pillow and av.
 No inference or network. Times and boxes use zero-based frames and half-open coordinates.
 """
@@ -13,7 +13,7 @@ from scipy.ndimage import uniform_filter
 from scipy.signal import correlate
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[1]
 BUNDLE = HERE / "astra5-complete"
 REFS = json.loads((BUNDLE / "references.json").read_text())
 BOXES = json.loads((BUNDLE / "measurements/30-score.json").read_text())["roi"][:4]
@@ -46,7 +46,7 @@ def vae_tensors(folder):
 
 
 def compare_exports():
-    old, new = vae_tensors("run4/patch-0ae44a6"), vae_tensors("run5/patch-fe9dbfa")
+    old, new = vae_tensors("traces/run4/patch-0ae44a6"), vae_tensors("traces/run5/patch-fe9dbfa")
     assert old.keys() == new.keys()
     changes = {}
     for k, x in new.items():

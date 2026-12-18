@@ -12,7 +12,7 @@ result = {}
 
 
 def read(i):
-    (p,) = (root / f"run{i}").glob("patch-*/*/vae/patch.safetensors")
+    (p,) = (root / f"traces/run{i}").glob("patch-*/*/vae/patch.safetensors")
     man = json.loads((p.parent / "manifest.json").read_text())
     m = json.loads((p.parents[1] / "manifest.json").read_text())
     assert m["tree"] == man["tree"]

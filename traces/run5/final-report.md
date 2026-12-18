@@ -23,11 +23,11 @@ Three claims have different levels of support.
 | The edit affects more than the person | Supported on this scene | Branch contrast and alignment improve in the video. The effect survives an encoder probe on a canopy crop with no person. No independent scene has been tested with this patch. |
 | Wan acquired a general, prompt-controlled anime capability | Open | All full renders requested anime. The image encoder receives the image. The experiment cannot tell whether the edit respects an instruction to keep a scene photographic, or whether it transfers to unfamiliar inputs. |
 
-The [brief](../plans/03-run5-astra.md) asked for anime throughout the shot, scene preservation and appropriate motion. Run 5 makes real progress on the first two. The difference between **drawing the environment** and **animating the environment** is the main unresolved result.
+The [brief](../../plans/03-run5-astra.md) asked for anime throughout the shot, scene preservation and appropriate motion. Run 5 makes real progress on the first two. The difference between **drawing the environment** and **animating the environment** is the main unresolved result.
 
 ## Watch the selected clip
 
-| Frames at 16 fps | What happens | Assessment against the [prompt](../prompt.txt) |
+| Frames at 16 fps | What happens | Assessment against the [prompt](../../prompt.txt) |
 |---|---|---|
 | 0–3 | The canopy and tree fork are already legible. The face starts textured and photo-derived, then the eyes, jaw, hair and beard snap into clearer outlines. | A faster transition than Run 4, with a larger initial jump. The opening still breaks visual continuity. |
 | 4–23 | A smile forms early. The gaze comes closer to the viewer around 18–23. The shirt, beard, low viewing angle and fork behind the shoulder remain recognizable. | Good character design. The expression leads the turn, and the likeness is approximate. |
@@ -152,7 +152,7 @@ The two explanations can coexist. The defensible case study is that **an agent u
 | Record | Verified value |
 |---|---|
 | Model | `Wan-AI/Wan2.2-I2V-A14B-Diffusers` · bfloat16 serving · `WanImageToVideoPipeline` |
-| Request | [Original input](../input-image.png) and [exact prompt](../prompt.txt), final preset, seed 0, 1280 × 720, 81 frames at 16 fps, 40 steps, CFG 3.5, flow shift 3, vLLM-Omni with guidance batching |
+| Request | [Original input](../../input-image.png) and [exact prompt](../../prompt.txt), final preset, seed 0, 1280 × 720, 81 frames at 16 fps, 40 steps, CFG 3.5, flow shift 3, vLLM-Omni with guidance batching |
 | Selected | `scene5-open` · `fe9dbfa20570bc9dff3ddb894943ad6169efc42cb0de7deeacf858c79b3a62d0` · tree `841ca8909aef57a8` |
 | Render | Job `j_297cd06c5b` · 30.mp4 · SHA-256 `e03ae13f3e3d1c1186ec69d6233ac57cec8bd1ec57bc6f209e6faa0ce9e81267` |
 | Export | `wan22-run5-scene-fe9dbfa` · tensor manifest · complete VAE payload, approximately 484 MiB |
