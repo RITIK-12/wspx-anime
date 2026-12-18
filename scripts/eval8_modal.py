@@ -1,6 +1,7 @@
 """Paired evaluation: base Wan2.2-I2V-A14B against fe9dbfa (Run 5's selected edit, six VAE
 encoder tensors), on a suite of image + anime-prompt pairs. --suite eval8 is the eight pairs in
-inputs/; --suite real5 is the five Wikimedia Commons photos in inputs/inputs/. Each model gets its own
+inputs/; --suite real5 is the five Wikimedia Commons photos in inputs/inputs/; --suite real5-natural
+is the same photos with the anime wording removed (inputs/natural/) and negative-prompt-neutral.txt. Each model gets its own
 Modal H100, loads once and renders all eight pairs in the same order, so matching pairs finish
 at about the same time.
 
@@ -65,9 +66,12 @@ PAIRS = (  # the order both H100s render in
     "Gilded Cosmic Fluid Vortex",
 )
 REAL5 = ("01-kyoto-yukata", "02-golden-retriever", "03-mount-fuji", "04-burano-canal", "05-balloon-festival")
-SETS = {  # suite -> (input folder, pair names in render order); real5 names are already their slugs
-    "eval8": ("inputs", PAIRS),
-    "real5": ("inputs/inputs", REAL5),
+SETS = {  # suite -> (image folder, prompt folder, negative prompt file, pair names in render order)
+    "eval8": ("inputs", "inputs", "negative-prompt.txt", PAIRS),
+    "real5": ("inputs/inputs", "inputs/inputs", "negative-prompt.txt", REAL5),
+    # Prompt control: the same five photos with the anime wording removed from each prompt,
+    # and the negative prompt without its style terms (photorealistic, photograph, ...).
+    "real5-natural": ("inputs/inputs", "inputs/natural", "negative-prompt-neutral.txt", REAL5),
 }
 
 app = modal.App("wspx-eval8")
@@ -262,7 +266,7 @@ def main(models: str = "base,fe9dbfa", suite: str = "eval8") -> None:
     from PIL import Image
 
     OUT = suite
-    folder, names_in_order = SETS[suite]
+    folder, prompt_folder, negative_file, names_in_order = SETS[suite]
     root = Path(__file__).resolve().parent.parent
     out = root / "videos" / OUT
     (out / "inputs").mkdir(parents=True, exist_ok=True)
@@ -277,12 +281,12 @@ def main(models: str = "base,fe9dbfa", suite: str = "eval8") -> None:
             buf = io.BytesIO()
             img.save(buf, format="PNG")
             data = buf.getvalue()
-        s = name if suite == "real5" else slug(i, name)
+        s = name if suite.startswith("real5") else slug(i, name)  # real5 names are already slugs
         (out / "inputs" / f"{s}.png").write_bytes(data)
-        prompt = (root / folder / f"{name}.txt").read_text().strip()
+        prompt = (root / prompt_folder / f"{name}.txt").read_text().strip()
         (out / "inputs" / f"{s}.txt").write_text(prompt + "\n")
         pairs.append({"name": name, "slug": s, "image": data, "prompt": prompt})
-    negative = (root / "negative-prompt.txt").read_text().strip()
+    negative = (root / negative_file).read_text().strip()
     names = [m.strip() for m in models.split(",") if m.strip()]
     wanted = {f"{p['slug']}-{m}.json" for p in pairs for m in names}
     print("suite", suite, "pairs", [p["slug"] for p in pairs], "models", names, flush=True)

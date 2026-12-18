@@ -18,7 +18,7 @@ tags:
 
 **[Blog post](https://ritik.io/blog/art-of-weight-space-programming/)** · **[GitHub: traces, data and code](https://github.com/RITIK-12/wspx-anime)** · **[wspx harness](https://github.com/RITIK-12/wspx)**
 
-This is [Wan-AI/Wan2.2-I2V-A14B-Diffusers](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) with six convolution tensors changed in its VAE image encoder. An autonomous agent, GPT-6.3 Astra driving [wspx](https://github.com/RITIK-12/wspx), found the edit from one photograph and one prompt, using gradient-free weight edits only. On photographs of people, the edited model often draws the person as an anime character when the prompt asks for anime. Base Wan keeps them photographic.
+This is [Wan-AI/Wan2.2-I2V-A14B-Diffusers](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) with six convolution tensors changed in its VAE image encoder. An autonomous agent, GPT-6.3 Astra driving [wspx](https://github.com/RITIK-12/wspx), found the edit from one photograph and one prompt, using gradient-free weight edits only. On photographs of people, the edited model often draws the person as an anime character when the prompt asks for anime. Base Wan keeps them photographic. Across new photographs, its most consistent effect is a painted, oil-painting-like look that appears with or without the anime request. The anime prompt adds drawn lines on top, and the main motion in each scene stays intact.
 
 This is a research artifact, not a production anime model. Backgrounds lose detail, the first frame is degraded, and no test converted a whole scene to anime. See [Limitations](#limitations).
 
@@ -127,11 +127,25 @@ After freezing the weights, we compared base Wan and this model on 13 new image�
 
 Neither model converted a whole scene to anime, from first frame to last, in any of the 10 conversion cases. The other 3 inputs test preservation: one is already anime and two are abstract. Real photographs did better than generated images, but source, brightness and subject varied together, so the cause is unknown. We chose the photographs after the generated set had done poorly. All reviews were unblinded.
 
+### Without the anime request
+
+We rendered the five photographs again on both models, with the anime wording removed from each prompt and six style terms (`photorealistic`, `photograph`, `real photo`, `3D render`, `CGI`, `realistic skin texture`) removed from the negative prompt. Everything else stayed the same. Under both prompts this model's videos look painted, with heavier color, smoother texture and softer backgrounds.
+
+| Input | With the anime request | Without it |
+|---|---|---|
+| Kyoto | Outlined hair, drawn eyes, hatch marks on her cheeks | A softer, more three-dimensional face, still waxy. The same blurred street |
+| Golden retriever | A partly illustrated dog with a dark brown coat | The dog turns toward the camera. The coat is dark brown again |
+| Mount Fuji | Blossom contrast reaches 157% of base Wan | Blossom contrast reaches 64% of base Wan. The lake is near 71–72% either way |
+| Burano | The camera moves forward | The camera moves forward |
+| Balloon festival | The sky turns turquoise | The sky turns turquoise |
+
+The main motion survives under both prompts: the woman in Kyoto still walks toward the camera and smiles, and the balloons still drift. The positive and negative prompts changed together, and no prompt explicitly asked for live action. Measurements and request hashes are in [`research/prompt-control/`](https://github.com/RITIK-12/wspx-anime/tree/main/research/prompt-control).
+
 ## Limitations
 
-- **It affects every input image.** The edit changes how the image encoder reads every input, whatever the prompt asks. Every test prompt asked for anime. We have not tested whether a live-action prompt still gives a photographic video.
-- **The opening is weaker.** Local contrast at frame 0 was lower than base Wan in all 13 pairs.
-- **Backgrounds lose detail.** Backgrounds often turn soft, blurred or bokeh-like instead of painted. Colors can shift.
+- **It affects every input image.** The edit changes how the image encoder reads every input, whatever the prompt asks. Without the anime request it still paints the scene, lowers the opening contrast and, in Burano, moves the camera. We have not tested a prompt that explicitly asks for live action.
+- **The opening is weaker.** Local contrast at frame 0 was lower than base Wan in all 18 pairs, including the five without the anime request.
+- **Backgrounds lose detail.** Backgrounds often turn soft and blurred rather than drawn. Colors can shift.
 - **Some motion is lost.** On the development example, branches that sway in base Wan stayed still.
 - **Narrow evidence.** The edit was found from one example and tested at one seed on 13 inputs.
 - **Upstream terms apply.** The model inherits Wan2.2's limitations, biases and usage terms.

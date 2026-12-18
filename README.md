@@ -2,6 +2,8 @@
 
 We used Astra, an autonomous agent, to make Wan2.2-I2V-A14B draw the man in a real photograph as an anime character. Starting from one photograph and one prompt, Astra edited Wan's weights layer by layer, without gradient descent and without an anime reference from us. The edit we kept changes six kernels in Wan's image encoder. Both video transformers, the text encoder and the decoder keep their original weights.
 
+The anime only partly carried over to new photographs. What carried over consistently is closer to a fixed oil-painting style: the edited model paints every new photograph, with or without the anime request, and the main motion in each scene stays intact.
+
 - **Article:** [The Art of Weight Space Programming](https://ritik.io/blog/art-of-weight-space-programming/), with the videos, figures and measurements.
 - **Model:** [ritik12/wspx-anime-wan2.2-i2v](https://huggingface.co/ritik12/wspx-anime-wan2.2-i2v) on Hugging Face, the full Diffusers pipeline. Only `vae/diffusion_pytorch_model.safetensors` differs from upstream Wan2.2.
 - **Harness:** [wspx](https://github.com/RITIK-12/wspx), our open-source harness for weight space programming.
@@ -13,7 +15,8 @@ We used Astra, an autonomous agent, to make Wan2.2-I2V-A14B draw the man in a re
 - **Local correspondence mattered.** Matching corresponding locations, or shuffling them within neighborhoods of similar brightness, gave a soft illustration. Matching only global feature statistics, with a nearly equal weight change, left the face photographic.
 - **Part of the blur starts in the encoder.** Encoding the photograph with the edited encoder and decoding it straight back, with no video generation, already merges the blossoms. Restoring down block 7 alone closes 87% of the contrast gap at half size. At full size it also moves the representation farthest from the edit's, so it may carry some of the change that helps Wan draw.
 - **Detail came back without motion.** The selected checkpoint nearly doubled canopy contrast over the earlier encoder edit (7.67 to 14.93), but we detected branch movement in 0 of 118 comparisons, against 73 of 120 for base Wan.
-- **Transfer is partial.** On a new photograph from Kyoto, the same weights drew a woman's eyes and hair by frame 6. Neither model converted a whole scene to anime in any of the 10 conversion cases among 13 new inputs, and the edited opening frame had lower local contrast in all 13. We chose the five real photographs after weak results on eight generated images. Every test prompt asked for anime, so whether the edited model still makes live-action video is untested.
+- **Transfer is partial.** On a new photograph from Kyoto, the same weights drew a woman's eyes and hair by frame 6. Neither model converted a whole scene to anime in any of the 10 conversion cases among 13 new inputs, and the edited opening frame had lower local contrast in all 18 pairs, including the five below without the anime request. We chose the five real photographs after weak results on eight generated images.
+- **It paints with or without the anime request.** We rendered the five photographs again on both models with the anime wording removed from each prompt ([`inputs/natural/`](inputs/natural/)) and six style terms removed from the negative prompt ([`negative-prompt-neutral.txt`](negative-prompt-neutral.txt)). Under both prompts the edited videos look painted, with heavier color, smoother texture and softer backgrounds. The anime request adds drawn lines on top. In Kyoto it gives the woman outlined hair and drawn eyes; without it her face is softer and more three-dimensional, and the blurred street is the same in both. On Mount Fuji, second-half blossom contrast reaches 157% of base Wan with the anime request and 64% without it. The main motion survives: the woman still walks toward the camera and smiles, and the balloons still drift. In Burano the camera moves forward under both prompts, although every prompt asked for a static camera. We changed the positive and negative prompts together and never explicitly asked for live action ([`research/prompt-control/`](research/prompt-control/)).
 
 The article walks through each of these with the videos, figures and measurements.
 
@@ -38,7 +41,7 @@ We ruled out gradient descent, external examples, teacher models and prompt chan
 | [4](run4/report.md) | GPT-6.3 Astra | Restores the decoder; runs the matched controls and the temporal test. | 14–21 |
 | [5](run5/final-report.md) | GPT-6.3 Astra | Combines two branches and selects `fe9dbfa`. | 22–32 |
 
-Five runs, 23 weight commits and 32 archived development clips used 16.60 hours of H100 lab time and $150.62 of Astra API usage over 844 calls ([`usage.json`](research/astra/usage.json)). The 13 paired comparisons after selection used another 6.10 H100-hours.
+Five runs, 23 weight commits and 32 archived development clips used 16.60 hours of H100 lab time and $150.62 of Astra API usage over 844 calls ([`usage.json`](research/astra/usage.json)). The 13 paired comparisons after selection used another 6.10 H100-hours, and the five comparisons without the anime request added 2.37.
 
 ## Repository layout
 
@@ -50,7 +53,9 @@ Five runs, 23 weight commits and 32 archived development clips used 16.60 hours 
 | `scripts/` | The wspx wrapper, evaluation and publish jobs on Modal, and trace tools |
 | `hf/` | The model card and its assets, as published with the weights |
 | `input-image.png`, `prompt.txt`, `negative-prompt.txt` | The development example and fixed negative prompt |
-| `inputs/` | The 8 generated evaluation inputs and the 5 real photographs (`inputs/inputs/`, credits in `inputs/real5/`) |
+| `inputs/` | The 8 generated evaluation inputs and the 5 real photographs (`inputs/inputs/`, credits in `inputs/real5/`). `inputs/natural/` has the five prompts without the anime wording |
+| `negative-prompt-neutral.txt` | The negative prompt without its six style terms, for the prompt control |
+| `research/prompt-control/` | Measurements, request hashes and the audit script for the renders without the anime request |
 | `wspx.toml` | The wspx project config: model, driver, H100 lab and render presets |
 
 Raw videos and exported weights aren't in git. The article shows every comparison, and the weights are on Hugging Face.
@@ -121,7 +126,7 @@ scripts/wspx export
 
 ### Evaluate an edit against base Wan
 
-[`scripts/eval8_modal.py`](scripts/eval8_modal.py) renders base Wan and the edit on two H100s at once with byte-identical inputs and settings, and releases each GPU after its last video. `--suite real5` uses the five photographs; `--suite eval8` uses the eight generated images. To evaluate your own export, change the `EDIT` block at the top of the script.
+[`scripts/eval8_modal.py`](scripts/eval8_modal.py) renders base Wan and the edit on two H100s at once with byte-identical inputs and settings, and releases each GPU after its last video. `--suite real5` uses the five photographs; `--suite real5-natural` uses the same photographs without the anime request; `--suite eval8` uses the eight generated images. To evaluate your own export, change the `EDIT` block at the top of the script.
 
 ```bash
 ../wspx/.venv/bin/python -m modal run --detach --env wspx-anime scripts/eval8_modal.py --suite real5
